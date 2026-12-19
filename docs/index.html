@@ -40,15 +40,34 @@ h1{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:500;le
 .work{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;padding-block:28px 48px}
 nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:6px}
 #q{width:100%;min-height:44px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
-nav h3{margin:18px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
-nav ul{margin:0;padding:0;list-style:none}
-nav a{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:7px 8px;border-radius:4px;text-decoration:none;font-size:15px;line-height:1.3}
-nav a b{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:500}
-nav a:hover{background:var(--soft)}
-nav a.on{background:var(--ink);color:var(--bg)}
-nav a.on b{color:var(--yellow)}
-nav .th{font-size:11px;color:var(--mute);margin-left:4px}
-nav a.on .th{color:inherit;opacity:.7}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:12px;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.modes a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;text-decoration:none;font-weight:700}
+.modes a span{font-weight:400;color:var(--mute)}
+.modes a.on{background:var(--ink);color:var(--bg)}
+.modes a.on span{color:var(--yellow)}
+.groups h3{margin:18px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
+.groups ul{margin:0;padding:0;list-style:none}
+.groups a{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:7px 8px;border-radius:4px;text-decoration:none;font-size:15px;line-height:1.3}
+.groups a b{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:500}
+.groups a:hover{background:var(--soft)}
+.groups a.on{background:var(--ink);color:var(--bg)}
+.groups a.on b{color:var(--yellow)}
+.groups .th{font-size:11px;color:var(--mute);margin-left:4px}
+.groups a.on .th{color:inherit;opacity:.7}
+
+#theory h2{font-size:clamp(22px,2.4vw,30px);line-height:1.2;max-width:34ch}
+.answer{margin-top:20px;max-width:78ch}
+.answer p{margin:0 0 14px}
+.answer>p:first-child{padding:14px 16px;background:var(--soft);border-left:4px solid var(--yellow)}
+.answer ul,.answer ol{margin:0 0 14px;padding-left:24px}
+.answer li{margin:4px 0}
+.answer li ul{margin:4px 0 0}
+.answer pre{margin:0 0 16px;padding:14px 16px;background:var(--soft);border-radius:4px;overflow-x:auto;font:13px/1.45 var(--mono)}
+.answer .scroll{margin:0 0 16px}
+.answer table{border-collapse:collapse;width:100%;font-size:15px}
+.answer th,.answer td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.answer th{background:var(--plane)}
+.answer b{font-weight:700}
 
 article h2{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;font-weight:500}
 .tag{display:inline-block;margin-bottom:10px;font-size:14px;color:var(--mute)}
@@ -80,11 +99,12 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
   header .wrap{grid-template-columns:minmax(0,1fr);padding-block:26px}
   .work{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:18px}
   nav{position:static;max-height:none;overflow:visible;padding:0}
-  #q,nav h3,nav a span,nav .th{display:none}
-  nav .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
-  nav ul{display:contents}
-  nav a{grid-template-columns:1fr;justify-items:center;padding:0;min-height:44px;align-items:center;border:1px solid var(--line)}
-  nav a b{color:inherit}
+  #q,.groups h3,.groups a span,.groups .th{display:none}
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+  .groups ul{display:contents}
+  .groups a{grid-template-columns:1fr;justify-items:center;padding:0;min-height:44px;align-items:center;border:1px solid var(--line)}
+  .groups a b{color:inherit}
+  .answer table{font-size:13px}
   textarea#code{min-height:320px;font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -95,15 +115,15 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
   <div class="wrap">
     <div>
       <p class="kicker">Дисциплина «Операционные системы»</p>
-      <h1>30 практических задач с решениями и программами</h1>
-      <p class="lead">Для каждой задачи есть условие, пошаговое решение и программа на Python. Её можно запустить прямо на этой странице, поменять исходные числа под свой вариант или скачать на компьютер.</p>
+      <h1>Подготовка к экзамену: 30 задач и 60 вопросов</h1>
+      <p class="lead">В практике у каждой задачи есть условие, пошаговое решение и программа на Python: её можно запустить прямо здесь и поменять числа под свой вариант. В теории собраны ответы на все 60 экзаменационных вопросов со схемами и таблицами. <a href="files/teoriya.html">Вся теория одной страницей для печати</a>.</p>
     </div>
     <div class="get">
       <a class="big" href="files/OS-Praktika.zip" download>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Скачать все задачи
+        Скачать всё одним архивом
       </a>
-      <p class="meta">ZIP, <span id="zipsize">6 МБ</span>, Windows, ничего устанавливать не нужно</p>
+      <p class="meta">ZIP, <span id="zipsize">6 МБ</span>: программа, исходники и теория. Устанавливать ничего не нужно</p>
       <ol class="steps">
         <li><span>Распакуйте архив: правой кнопкой → «Извлечь все».</span></li>
         <li><span>Откройте <b>OS-Praktika.exe</b>.</span></li>
@@ -115,10 +135,25 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
 </header>
 
 <main class="wrap work">
-  <nav aria-label="Список задач">
-    <input id="q" type="search" placeholder="Поиск: LRU, банкир, 15…" aria-label="Поиск задачи">
+  <nav aria-label="Задачи и вопросы">
+    <div class="modes">
+      <a href="#z01" id="m-z">Практика <span>30</span></a>
+      <a href="#t01" id="m-t">Теория <span>60</span></a>
+    </div>
+    <input id="q" type="search" placeholder="Поиск" aria-label="Поиск">
     <div class="groups" id="groups"></div>
   </nav>
+
+  <div>
+  <article id="theory" hidden>
+    <span class="tag" id="th-topic"></span>
+    <h2 id="th-title"></h2>
+    <div class="answer" id="th-body"></div>
+    <div class="pager">
+      <a class="btn" id="th-prev" href="#">← Предыдущий</a>
+      <a class="btn" id="th-next" href="#">Следующий →</a>
+    </div>
+  </article>
 
   <article id="task" aria-live="polite">
     <span class="tag" id="t-topic"></span>
@@ -148,6 +183,7 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
       <a class="btn" id="next" href="#">Следующая →</a>
     </div>
   </article>
+  </div>
 </main>
 
 <footer>
@@ -163,7 +199,8 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
     </div>
     <div>
       <h4>Перед экзаменом</h4>
-      <p>Программа печатает не только ответ, но и каждый шаг с формулами. Пройдите эти шаги сами на бумаге: преподаватель обычно просит объяснить ход решения.</p>
+      <p>В билете 2 теоретических вопроса и 1 практический. Каждый ответ в теории начинается с короткого тезиса: его стоит выучить, а дальше раскрывать подробностями.</p>
+      <p>Программы печатают не только ответ, но и каждый шаг с формулами. Пройдите эти шаги сами на бумаге: преподаватель обычно просит объяснить ход решения.</p>
     </div>
   </div>
 </footer>
@@ -171,7 +208,7 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
 <script src="data.js"></script>
 <script>
 {
-  const T = window.TASKS, B = window.BUILD;
+  const T = window.TASKS, Q = window.THEORY, B = window.BUILD;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const size = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " МБ" : Math.round(n / 1024) + " КБ";
@@ -182,25 +219,58 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
   $("pyzipsize").textContent = size(B.pyzip);
 
   const edits = {};          // изменённый код по задачам (на время визита)
-  let cur = 1, py = null, pyLoading = null;
+  let cur = 1, curQ = 1, mode = "", py = null, pyLoading = null;
 
-  // --- список задач ---
-  const topics = [...new Set(T.map(t => t.topic))];
-  $("groups").innerHTML = topics.map(topic => `<h3>${esc(topic)}</h3><ul>` +
-    T.filter(t => t.topic === topic).map(t =>
-      `<li style="order:${t.n}"><a href="#z${pad(t.n)}" data-n="${t.n}"><b>${t.n}</b><span>${esc(short(t))}${t.threads ? '<span class="th">потоки</span>' : ""}</span></a></li>`
-    ).join("") + "</ul>").join("");
+  // --- список: задачи (z) или вопросы (t) ---
+  const items = {
+    z: T.map(t => ({n: t.n, topic: t.topic, label: short(t), extra: t.threads ? "потоки" : "", text: t.title + " " + t.topic})),
+    t: Q.map(q => ({n: q.n, topic: q.topic, label: q.q, extra: "", text: q.q + " " + q.topic + " " + q.html.replace(/<[^>]+>/g, " ")})),
+  };
+
+  function renderNav(m) {
+    const list = items[m];
+    const topics = [...new Set(list.map(i => i.topic))];
+    $("groups").innerHTML = topics.map(topic => `<h3>${esc(topic)}</h3><ul>` +
+      list.filter(i => i.topic === topic).map(i =>
+        `<li style="order:${i.n}"><a href="#${m}${pad(i.n)}" data-n="${i.n}"><b>${i.n}</b><span>${esc(i.label)}${i.extra ? `<span class="th">${i.extra}</span>` : ""}</span></a></li>`
+      ).join("") + "</ul>").join("");
+    $("q").value = "";
+    $("q").placeholder = m === "z" ? "Поиск: LRU, банкир, 15…" : "Поиск: семафор, TLB, 42…";
+    $("m-z").classList.toggle("on", m === "z");
+    $("m-t").classList.toggle("on", m === "t");
+  }
 
   $("q").addEventListener("input", e => {
     const q = e.target.value.trim().toLowerCase();
-    document.querySelectorAll("nav li").forEach(li => {
-      const t = T[li.firstChild.dataset.n - 1];
-      li.hidden = q && !(String(t.n) === q || (t.title + " " + t.topic).toLowerCase().includes(q));
+    document.querySelectorAll(".groups li").forEach(li => {
+      const it = items[mode][li.firstChild.dataset.n - 1];
+      li.hidden = q && !(String(it.n) === q || it.text.toLowerCase().includes(q));
     });
-    document.querySelectorAll("nav h3").forEach(h => {
+    document.querySelectorAll(".groups h3").forEach(h => {
       h.hidden = ![...h.nextElementSibling.children].some(li => !li.hidden);
     });
   });
+
+  function mark(n) {
+    document.querySelectorAll(".groups a").forEach(a => a.classList.toggle("on", +a.dataset.n === n));
+  }
+
+  // --- показ вопроса теории ---
+  function showQ(n) {
+    curQ = n;
+    const q = Q[n - 1];
+    $("th-topic").textContent = `Вопрос ${q.n} из ${Q.length} · ${q.topic}`;
+    $("th-title").textContent = q.q;
+    $("th-body").innerHTML = q.html;   // HTML собран из наших же файлов teoriya/*.md при сборке
+    const prev = Q[n - 2], next = Q[n];
+    $("th-prev").style.visibility = prev ? "visible" : "hidden";
+    $("th-next").style.visibility = next ? "visible" : "hidden";
+    if (prev) $("th-prev").href = `#t${pad(prev.n)}`;
+    if (next) $("th-next").href = `#t${pad(next.n)}`;
+    $("m-t").href = `#t${pad(n)}`;
+    mark(n);
+    document.title = `Вопрос ${q.n} — ОС: теория`;
+  }
 
   // --- показ задачи ---
   function show(n) {
@@ -224,15 +294,21 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
     $("next").style.visibility = next ? "visible" : "hidden";
     if (prev) $("prev").href = `#z${pad(prev.n)}`;
     if (next) $("next").href = `#z${pad(next.n)}`;
-    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", +a.dataset.n === n));
+    $("m-z").href = `#z${pad(n)}`;
+    mark(n);
     document.title = `${t.title} — ОС: 30 задач`;
   }
 
   function route(scroll) {
-    const m = location.hash.match(/^#z(\d{1,2})$/);
-    const n = m ? Math.min(Math.max(+m[1], 1), T.length) : 1;
-    show(n);
-    if (scroll) $("task").scrollIntoView({block: "start"});
+    const m = location.hash.match(/^#([zt])(\d{1,2})$/);
+    const kind = m ? m[1] : "z";
+    const total = kind === "z" ? T.length : Q.length;
+    const n = m ? Math.min(Math.max(+m[2], 1), total) : 1;
+    if (kind !== mode) { mode = kind; renderNav(kind); }
+    $("task").hidden = kind !== "z";
+    $("theory").hidden = kind !== "t";
+    kind === "z" ? show(n) : showQ(n);
+    if (scroll) $(kind === "z" ? "task" : "theory").scrollIntoView({block: "start"});
   }
   addEventListener("hashchange", () => route(true));
   route(false);
