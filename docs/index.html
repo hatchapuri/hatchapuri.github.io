@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОС: 30 практических задач с решениями</title>
+<meta name="description" content="30 практических задач по операционным системам: условие, ход решения и программа на Python. Запуск прямо в браузере или на компьютере, скачивание одним архивом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#ececea);--mute:light-dark(#5b5b57,#a3a39d);
+  --plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c4c4bf,#3a3a37);--soft:light-dark(#f2f2ef,#222220);
+  --yellow:#ffe600;--term:light-dark(#141413,#0c0c0b);--termink:#f0f0ec;
+  --mono:"JetBrains Mono",Consolas,"Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+header{background:var(--plane)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-block:36px 32px;align-items:end}
+.kicker{margin:0 0 10px;color:var(--mute);font-weight:500}
+h1{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:500;letter-spacing:-.01em}
+.lead{margin:16px 0 0;max-width:60ch;font-size:17px}
+.get{background:var(--bg);padding:22px;border-radius:4px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 20px;background:var(--yellow);color:#111110;
+  font-weight:700;font-size:19px;text-decoration:none;border-radius:4px;border:2px solid #111110}
+.big:hover{background:#ffef4d}
+.big svg{flex:none}
+.meta{margin:10px 0 16px;color:var(--mute);font-size:14px;text-align:center}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;counter-increment:s;font-size:15px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}
+.alt{margin:14px 0 0;font-size:14px;color:var(--mute)}
+
+.work{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;padding-block:28px 48px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:6px}
+#q{width:100%;min-height:44px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+nav h3{margin:18px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
+nav ul{margin:0;padding:0;list-style:none}
+nav a{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:7px 8px;border-radius:4px;text-decoration:none;font-size:15px;line-height:1.3}
+nav a b{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:500}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--ink);color:var(--bg)}
+nav a.on b{color:var(--yellow)}
+nav .th{font-size:11px;color:var(--mute);margin-left:4px}
+nav a.on .th{color:inherit;opacity:.7}
+
+article h2{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;font-weight:500}
+.tag{display:inline-block;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.cond{margin:18px 0 0;padding:16px 18px;background:var(--soft);border-left:4px solid var(--ink);white-space:pre-wrap;font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);cursor:pointer;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--soft)}
+.btn.run{background:var(--ink);color:var(--bg)}
+.btn.run:hover{opacity:.88}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{margin:0;font-size:14px;color:var(--mute)}
+.label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 6px;font-weight:700;font-size:15px}
+.label span{font-weight:400;color:var(--mute)}
+pre#out{margin:0;padding:16px 18px;background:var(--term);color:var(--termink);border-radius:4px;overflow-x:auto;font:13.5px/1.5 var(--mono);white-space:pre;min-height:120px}
+textarea#code{display:block;width:100%;min-height:420px;padding:16px 18px;border:1px solid var(--line);border-radius:4px;background:var(--soft);
+  font:14px/1.5 var(--mono);white-space:pre;overflow:auto;resize:vertical;tab-size:4}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.pager a{max-width:48%}
+.thread{display:none;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-size:15px}
+.thread.show{display:block}
+
+footer{background:var(--plane)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding-block:32px 40px}
+footer h4{margin:0 0 8px;font-size:17px}
+footer p{margin:0 0 8px;font-size:15px}
+code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+
+@media(max-width:900px){
+  header .wrap{grid-template-columns:minmax(0,1fr);padding-block:26px}
+  .work{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:18px}
+  nav{position:static;max-height:none;overflow:visible;padding:0}
+  #q,nav h3,nav a span,nav .th{display:none}
+  nav .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+  nav ul{display:contents}
+  nav a{grid-template-columns:1fr;justify-items:center;padding:0;min-height:44px;align-items:center;border:1px solid var(--line)}
+  nav a b{color:inherit}
+  textarea#code{min-height:320px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Дисциплина «Операционные системы»</p>
+      <h1>30 практических задач с решениями и программами</h1>
+      <p class="lead">Для каждой задачи есть условие, пошаговое решение и программа на Python. Её можно запустить прямо на этой странице, поменять исходные числа под свой вариант или скачать на компьютер.</p>
+    </div>
+    <div class="get">
+      <a class="big" href="files/OS-Praktika.zip" download>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Скачать все задачи
+      </a>
+      <p class="meta">ZIP, <span id="zipsize">6 МБ</span>, Windows, ничего устанавливать не нужно</p>
+      <ol class="steps">
+        <li><span>Распакуйте архив: правой кнопкой → «Извлечь все».</span></li>
+        <li><span>Откройте <b>OS-Praktika.exe</b>.</span></li>
+        <li><span>Введите номер задачи и нажмите Enter.</span></li>
+      </ol>
+      <p class="alt">Если Windows предупредит: «Подробнее» → «Выполнить в любом случае». Есть Python, Linux или Mac? Возьмите <a href="files/OS-Praktika-python.zip" download>только .py файлы</a> (<span id="pyzipsize">50 КБ</span>).</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap work">
+  <nav aria-label="Список задач">
+    <input id="q" type="search" placeholder="Поиск: LRU, банкир, 15…" aria-label="Поиск задачи">
+    <div class="groups" id="groups"></div>
+  </nav>
+
+  <article id="task" aria-live="polite">
+    <span class="tag" id="t-topic"></span>
+    <h2 id="t-title"></h2>
+    <div class="cond" id="t-cond"></div>
+
+    <div class="bar">
+      <button class="btn run" id="run" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>
+        Запустить
+      </button>
+      <a class="btn" id="dl" href="#" download>Скачать .py</a>
+      <button class="btn" id="copy" type="button">Копировать код</button>
+      <button class="btn" id="reset" type="button">Вернуть исходный код</button>
+    </div>
+    <p class="thread" id="thread">В этой программе используются настоящие потоки (threading), а браузер их не запускает. Ниже показан вывод реального запуска на Windows. Чтобы запустить её самому, откройте <b>OS-Praktika.exe</b> из архива и введите номер задачи.</p>
+    <p class="note" id="status">Ниже результат запуска. Поменяйте числа в блоке «ИСХОДНЫЕ ДАННЫЕ» и нажмите «Запустить»: решение пересчитается.</p>
+
+    <div class="label">Результат <span id="out-src">запуск программы</span></div>
+    <pre id="out"></pre>
+
+    <div class="label">Программа на Python <span>код можно редактировать</span></div>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Код программы"></textarea>
+
+    <div class="pager">
+      <a class="btn" id="prev" href="#">← Предыдущая</a>
+      <a class="btn" id="next" href="#">Следующая →</a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Как запускать на компьютере</h4>
+      <p>Без Python: <code>OS-Praktika.exe</code> из архива, номер задачи, Enter.</p>
+      <p>С Python 3.8+: папка <code>python</code> → <code>run.bat</code>, или в терминале <code>python menu.py</code>. Одну задачу: <code>python zadacha_15_algoritm_bankira.py</code>.</p>
+    </div>
+    <div>
+      <h4>Как решить свой вариант</h4>
+      <p>В начале каждой программы есть блок «ИСХОДНЫЕ ДАННЫЕ». Впишите туда свои числа и запустите программу снова: таблицы, диаграмма и ответ пересчитаются.</p>
+    </div>
+    <div>
+      <h4>Перед экзаменом</h4>
+      <p>Программа печатает не только ответ, но и каждый шаг с формулами. Пройдите эти шаги сами на бумаге: преподаватель обычно просит объяснить ход решения.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+  const T = window.TASKS, B = window.BUILD;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const size = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " МБ" : Math.round(n / 1024) + " КБ";
+  const short = t => t.title.replace(/^Задача \d+\.\s*/, "");
+  const pad = n => String(n).padStart(2, "0");
+
+  $("zipsize").textContent = size(B.zip);
+  $("pyzipsize").textContent = size(B.pyzip);
+
+  const edits = {};          // изменённый код по задачам (на время визита)
+  let cur = 1, py = null, pyLoading = null;
+
+  // --- список задач ---
+  const topics = [...new Set(T.map(t => t.topic))];
+  $("groups").innerHTML = topics.map(topic => `<h3>${esc(topic)}</h3><ul>` +
+    T.filter(t => t.topic === topic).map(t =>
+      `<li style="order:${t.n}"><a href="#z${pad(t.n)}" data-n="${t.n}"><b>${t.n}</b><span>${esc(short(t))}${t.threads ? '<span class="th">потоки</span>' : ""}</span></a></li>`
+    ).join("") + "</ul>").join("");
+
+  $("q").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("nav li").forEach(li => {
+      const t = T[li.firstChild.dataset.n - 1];
+      li.hidden = q && !(String(t.n) === q || (t.title + " " + t.topic).toLowerCase().includes(q));
+    });
+    document.querySelectorAll("nav h3").forEach(h => {
+      h.hidden = ![...h.nextElementSibling.children].some(li => !li.hidden);
+    });
+  });
+
+  // --- показ задачи ---
+  function show(n) {
+    cur = n;
+    const t = T[n - 1];
+    $("t-topic").textContent = `Задача ${t.n} из ${T.length} · ${t.topic}`;
+    $("t-title").textContent = short(t);
+    // перенос посреди фразы (следующая строка с маленькой буквы) убираем
+    $("t-cond").textContent = t.condition.replace(/\n(?=[a-zа-яё(])/g, " ");
+    $("code").value = edits[n] ?? t.code;
+    $("out").textContent = t.output;
+    $("out-src").textContent = t.threads ? "реальный запуск на Windows" : "запуск программы";
+    $("run").disabled = t.threads;
+    $("thread").classList.toggle("show", t.threads);
+    $("status").hidden = t.threads;
+    $("status").textContent = "Ниже результат запуска. Поменяйте числа в блоке «ИСХОДНЫЕ ДАННЫЕ» и нажмите «Запустить»: решение пересчитается.";
+    $("dl").setAttribute("download", t.file);
+    $("dl").href = `files/py/${t.file}`;
+    const prev = T[n - 2], next = T[n];
+    $("prev").style.visibility = prev ? "visible" : "hidden";
+    $("next").style.visibility = next ? "visible" : "hidden";
+    if (prev) $("prev").href = `#z${pad(prev.n)}`;
+    if (next) $("next").href = `#z${pad(next.n)}`;
+    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", +a.dataset.n === n));
+    document.title = `${t.title} — ОС: 30 задач`;
+  }
+
+  function route(scroll) {
+    const m = location.hash.match(/^#z(\d{1,2})$/);
+    const n = m ? Math.min(Math.max(+m[1], 1), T.length) : 1;
+    show(n);
+    if (scroll) $("task").scrollIntoView({block: "start"});
+  }
+  addEventListener("hashchange", () => route(true));
+  route(false);
+
+  // --- редактор ---
+  $("code").addEventListener("input", e => { edits[cur] = e.target.value; });
+  $("code").addEventListener("keydown", e => {
+    if (e.key !== "Tab" || e.shiftKey) return;
+    e.preventDefault();
+    const el = e.target, s = el.selectionStart;
+    el.setRangeText("    ", s, el.selectionEnd, "end");
+    edits[cur] = el.value;
+  });
+  $("reset").addEventListener("click", () => {
+    delete edits[cur];
+    show(cur);
+  });
+  $("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("code").value);
+      $("copy").textContent = "Скопировано";
+    } catch {
+      $("code").select();
+      $("copy").textContent = "Нажмите Ctrl+C";
+    }
+    setTimeout(() => { $("copy").textContent = "Копировать код"; }, 1800);
+  });
+  // если код изменён — скачиваем изменённую версию
+  $("dl").addEventListener("click", e => {
+    if (edits[cur] === undefined) return;
+    e.preventDefault();
+    const url = URL.createObjectURL(new Blob([edits[cur]], {type: "text/x-python;charset=utf-8"}));
+    const a = Object.assign(document.createElement("a"), {href: url, download: T[cur - 1].file});
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // --- запуск Python в браузере (Pyodide) ---
+  function loadPython() {
+    if (pyLoading) return pyLoading;
+    pyLoading = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+      s.onload = () => loadPyodide().then(resolve, reject);
+      s.onerror = () => reject(new Error("не удалось загрузить Python (нет интернета?)"));
+      document.head.append(s);
+    }).catch(err => { pyLoading = null; throw err; });
+    return pyLoading;
+  }
+
+  $("run").addEventListener("click", async () => {
+    const n = cur, btn = $("run");
+    btn.disabled = true;
+    if (!py) $("status").textContent = "Загружаю Python в браузер (около 10 МБ, только при первом запуске)…";
+    try {
+      py = await loadPython();
+      $("status").textContent = "Выполняю…";
+      await new Promise(r => setTimeout(r, 30));
+      const lines = [];
+      py.setStdout({batched: s => lines.push(s)});
+      py.setStderr({batched: s => lines.push(s)});
+      const g = py.globals.get("dict")();
+      g.set("__name__", "__main__");
+      try {
+        py.runPython($("code").value, {globals: g});
+      } catch (err) {
+        lines.push("", "ОШИБКА В ПРОГРАММЕ:", String(err.message || err).trim());
+      } finally {
+        g.destroy();
+      }
+      if (n === cur) {
+        $("out").textContent = lines.join("\n");
+        $("out-src").textContent = "запущено в браузере только что";
+        $("status").textContent = "Готово. Можно снова поменять числа и запустить.";
+      }
+    } catch (err) {
+      $("status").textContent = "Ошибка: " + err.message;
+    } finally {
+      btn.disabled = T[cur - 1].threads;
+    }
+  });
+}
+</script>
+</body>
+</html>
